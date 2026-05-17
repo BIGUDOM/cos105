@@ -1,0 +1,215 @@
+\documentclass[12pt]{article}
+
+% =========================
+% PACKAGES
+% =========================
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% =========================
+% FLOWCHART LIBRARIES
+% =========================
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% =========================
+% FLOWCHART STYLES
+% =========================
+\tikzstyle{startstop} = [
+rectangle,
+rounded corners,
+minimum width=3cm,
+minimum height=1cm,
+text centered,
+draw=black,
+fill=gray!20
+]
+
+\tikzstyle{process} = [
+rectangle,
+minimum width=3cm,
+minimum height=1cm,
+text centered,
+draw=black,
+fill=blue!10
+]
+
+\tikzstyle{decision} = [
+diamond,
+minimum width=3cm,
+minimum height=1cm,
+text centered,
+draw=black,
+fill=green!10
+]
+
+\tikzstyle{arrow} = [thick,->,>=Stealth]
+
+% =========================
+% CODE STYLE
+% =========================
+\lstset{
+basicstyle=\ttfamily\small,
+breaklines=true,
+frame=single,
+backgroundcolor=\color{gray!5}
+}
+
+\begin{document}
+
+% =========================
+% STUDENT DETAILS
+% =========================
+\begin{flushleft}
+Name: Udom Blessing \\
+Matric No: 00623 \\
+Department: Computer Science
+\end{flushleft}
+
+\vspace{1cm}
+
+% =========================
+% TITLE
+% =========================
+\begin{center}
+{\LARGE \textbf{COS 105 Semester Course Work}}
+\end{center}
+
+\vspace{1cm}
+
+% =========================
+% INTRODUCTION
+% =========================
+\section*{Introduction}
+
+This project is a Students Results Processing System written in QBASIC. 
+The program collects students' details, course scores, calculates total, average, GPA, and assigns grades.
+
+% =========================
+% ALGORITHM
+% =========================
+\section*{Algorithm}
+
+\begin{enumerate}
+\item Start program
+\item Declare variables
+\item Input course names and units
+\item Input number of students
+\item Input student details
+\item Validate matric number
+\item Input scores
+\item Validate scores
+\item Calculate total and average
+\item Assign GPA and grade
+\item Display results
+\item Stop
+\end{enumerate}
+
+% =========================
+% FLOWCHART
+% =========================
+\section*{Flowchart}
+
+\begin{center}
+
+\begin{tikzpicture}[node distance=2cm]
+
+\node (start) [startstop] {START};
+
+\node (declare) [process, below of=start]
+{Declare Variables};
+
+\node (course) [process, below of=declare]
+{Input Course Names and Units};
+
+\node (students) [process, below of=course]
+{Input Number of Students};
+
+\node (details) [process, below of=students]
+{Input Student Details};
+
+\node (scores) [process, below of=details]
+{Input Scores};
+
+\node (calculate) [process, below of=scores]
+{Calculate Total, Average, GPA};
+
+\node (decision) [decision, below of=calculate, yshift=-1cm]
+{More Students?};
+
+\node (display) [process, right of=decision, xshift=4cm]
+{Display Results};
+
+\node (stop) [startstop, below of=decision, yshift=-1cm]
+{STOP};
+
+% ARROWS
+
+\draw [arrow] (start) -- (declare);
+
+\draw [arrow] (declare) -- (course);
+
+\draw [arrow] (course) -- (students);
+
+\draw [arrow] (students) -- (details);
+
+\draw [arrow] (details) -- (scores);
+
+\draw [arrow] (scores) -- (calculate);
+
+\draw [arrow] (calculate) -- (decision);
+
+\draw [arrow] (decision.east) -- node[anchor=south]{No} (display.west);
+
+\draw [arrow] (display.south) |- (stop.east);
+
+\draw [arrow] (decision.west) -- ++(-3,0)
+node[midway,above]{Yes}
+|- (details.west);
+
+\end{tikzpicture}
+
+\end{center}
+
+% =========================
+% QBASIC CODE
+% =========================
+\section*{QBASIC Program}
+
+\begin{lstlisting}
+
+REM ====================================
+REM STUDENTS RESULTS PROCESSING SYSTEM
+REM ====================================
+
+DIM name$(100)
+DIM MATRICNO$(100)
+DIM COURSES$(5)
+
+REM More code here...
+
+\end{lstlisting}
+
+% =========================
+% SCREENSHOT SECTION
+% =========================
+\section*{Program Screenshot}
+
+% Replace screenshot1.png with your image name
+\begin{center}
+\includegraphics[width=0.8\textwidth]{basic1.png}
+\end{center}
+
+\vspace{1cm}
+
+\section*{Output Screenshot}
+
+% Replace screenshot2.png with your image name
+\begin{center}
+\includegraphics[width=0.8\textwidth]{basic2.png}
+\end{center}
+
+\end{document}
